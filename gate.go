@@ -70,7 +70,7 @@ type AuthConfig[T any] struct {
 // extracted claim T in the request context under cfg.ContextKey.
 //
 // Missing or malformed headers, invalid signatures, invalid/expired tokens, and
-// Extract failure respond with 401 through cfg.ErrorHandler. Valid tokens call
+// Extractor failure respond with 401 through cfg.ErrorHandler. Valid tokens call
 // the next handler with the claim in its context.
 func AuthMiddleware[T any](cfg AuthConfig[T]) Middleware {
 	if cfg.ErrorHandler == nil {
